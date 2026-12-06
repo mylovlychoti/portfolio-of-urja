@@ -48,7 +48,13 @@ Official professional portfolio website for **Urja Sha**, B.Sc. Cardiac Perfusio
    - Update the `#cvModal` sections so the printable CV stays in sync.
 3. Verify locally (`npx serve .` or open `index.html`) and push to `main` (or run `vercel --prod`).
 
-### Connect GitHub to Vercel for Automatic Deployments
-1. In the Vercel Dashboard, open **urja-perfusion-portfolio → Settings → Git**.
-2. Connect `https://github.com/mylovlychoti/portfolio-of-urja.git` (`main` branch).
-3. Every `git push` to `main` will automatically deploy to [https://urja-perfusion-portfolio.vercel.app](https://urja-perfusion-portfolio.vercel.app).
+### Automatic Vercel Deployments via GitHub Actions
+This repository includes [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which automatically deploys every push to `main` to [https://urja-perfusion-portfolio.vercel.app](https://urja-perfusion-portfolio.vercel.app).
+
+To enable it once (done by the repository admin / Vercel owner):
+1. On **Vercel**, open **Account Settings → Tokens** and create a token (Scope: your Vercel team/account).
+2. On **GitHub**, open **`mylovlychoti/portfolio-of-urja` → Settings → Secrets and variables → Actions → New repository secret** and add:
+   - `VERCEL_TOKEN`: *(your Vercel token)*
+   - `VERCEL_ORG_ID`: `team_5LbaP3LAzjebVIC2gZMNj6SU`
+   - `VERCEL_PROJECT_ID`: `prj_q6Ye3TuKWPCaeaLwCQRBB4XAzMVx`
+3. From then on, any push to `main` (or clicking **Run workflow** in the **Actions** tab) automatically deploys the live site!
